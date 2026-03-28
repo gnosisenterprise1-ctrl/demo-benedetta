@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Digital - Corporativo Benedetta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        corp: { 900: '#0F172A', 800: '#1E293B', 500: '#3B82F6', gold: '#D4AF37' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glass-card:hover { background: rgba(255, 255, 255, 0.08); transform: translateY(-5px); border-color: rgba(212, 175, 55, 0.3); }
+        
+        /* Interactive blob animation background */
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+    </style>
+</head>
+<body class="bg-corp-900 text-gray-300 font-sans antialiased selection:bg-corp-500 selection:text-white overflow-x-hidden">
+
+    <!-- Progress bar -->
+    <div class="fixed top-0 left-0 h-1 bg-corp-gold z-50 w-full transform origin-left scale-x-0 transition-transform duration-200 shadow-[0_0_10px_rgba(212,175,55,0.8)]" id="progressBar"></div>
+
+    <nav class="fixed w-full z-40 bg-corp-900/80 backdrop-blur-md py-4 border-b border-corp-800 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center text-sm font-bold tracking-widest uppercase">
+            <span class="text-white hover:text-corp-gold transition cursor-pointer" onclick="window.scrollTo(0,0)">Propuesta Estratégica</span>
+            <div class="hidden md:flex gap-6 text-xs text-gray-400">
+                <a href="#solucion" class="hover:text-white transition">La Solución</a>
+                <a href="#beneficios" class="hover:text-white transition">Beneficios</a>
+                <a href="#cfdi" class="hover:text-white transition">Facturación Libre</a>
+                <a href="#demos" class="text-corp-gold hover:text-white transition">Ver Demos Interactivos</a>
+            </div>
+            <span class="text-corp-gold md:hidden">Grupo Benedetta</span>
+        </div>
+    </nav>
+
+    <!-- Slide 1: Título -->
+    <header class="min-h-screen flex items-center justify-center pt-20 relative overflow-hidden">
+        <!-- Blobs animados de fondo -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-corp-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-corp-gold rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+
+        <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5"></div>
+        <div class="max-w-5xl mx-auto px-6 text-center reveal relative z-10">
+            <div class="inline-block px-4 py-1 rounded-full border border-corp-gold/30 text-corp-gold font-bold tracking-[0.3em] text-xs uppercase mb-6 shadow-[0_0_15px_rgba(212,175,55,0.15)]">Presentación a la Mesa Directiva</div>
+            <h1 class="text-5xl md:text-8xl font-serif font-bold text-white mb-8 leading-tight drop-shadow-lg">La Consolidación Digital del Grupo.</h1>
+            <p class="text-xl md:text-2xl text-gray-300 font-light mb-12 max-w-3xl mx-auto leading-relaxed">Dejemos de operar como tres islas aisladas. Es momento de unificar Moses, Mariscos y Toro Negro en un Ecosistema potente, automatizado y generador de altas ventas cruzadas.</p>
+            
+            <div class="flex justify-center gap-6 text-sm font-semibold tracking-wide uppercase mb-16">
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <span class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl group-hover:bg-white/10 transition">☕</span>
+                    <span class="text-gray-400 group-hover:text-white transition">Moses</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <span class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl group-hover:bg-white/10 transition">🦐</span>
+                    <span class="text-gray-400 group-hover:text-white transition">Mariscos MZT</span>
+                </div>
+                <div class="flex flex-col items-center gap-2 group cursor-default">
+                    <span class="w-12 h-12 rounded-full glass flex items-center justify-center text-xl group-hover:bg-white/10 transition">🥩</span>
+                    <span class="text-gray-400 group-hover:text-white transition">Toro Negro</span>
+                </div>
+            </div>
+
+            <a href="#solucion" class="inline-flex flex-col items-center text-gray-500 hover:text-corp-gold transition">
+                <span class="text-xs uppercase tracking-widest mb-2 font-bold">Descubrir Cómo</span>
+                <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- Slide 2: Qué Trabajamos y Solución -->
+    <section id="solucion" class="min-h-screen flex items-center py-24 relative">
+        <div class="max-w-6xl mx-auto px-6 w-full">
+            <div class="text-center mb-20 reveal">
+                <h3 class="text-corp-gold font-bold tracking-widest text-xs uppercase mb-3">Nuestra Metodología de Trabajo</h3>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Qué Ofrecemos al Corporativo</h2>
+                <div class="w-24 h-1 bg-corp-800 mx-auto rounded-full overflow-hidden">
+                    <div class="w-1/2 h-full bg-corp-gold"></div>
+                </div>
+                <p class="mt-8 text-xl text-gray-400 font-light max-w-3xl mx-auto">No diseñamos "páginas web" genéricas. Nosotros construimos la arquitectura tecnológica completa que posiciona al Grupo Benedetta como líder absoluto en la península, resolviendo fricciones operativas reales.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Oferta 1 -->
+                <div class="glass glass-card p-10 rounded-2xl text-left transition duration-300">
+                    <div class="w-14 h-14 rounded-full bg-corp-800 flex items-center justify-center mb-6 text-2xl border border-corp-800/50 shadow-inner">🎯</div>
+                    <h4 class="text-2xl text-white font-bold mb-4">Múltiples Sitios, Un Servidor</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">Creamos aterrizajes (Landing Pages) ultra-premium individuales para cada concepto, respetando su identidad de marca, pero alojadas bajo el mismo paraguas central para abaratar mantenimientos al 100%.</p>
+                    <ul class="text-xs text-gray-500 space-y-2 font-medium">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-corp-gold"></div> Hosting Unificado AWS/Vercel</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-corp-gold"></div> Identidad Respetada (Diseños a medida)</li>
+                    </ul>
+                </div>
+                <!-- Oferta 2 -->
+                <div class="glass glass-card p-10 rounded-2xl text-left transition duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-corp-500/10 rounded-full blur-2xl"></div>
+                    <div class="w-14 h-14 rounded-full bg-corp-800 flex items-center justify-center mb-6 text-2xl border border-corp-800/50 shadow-inner">📊</div>
+                    <h4 class="text-2xl text-white font-bold mb-4">Dashboards Gerenciales</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">Equipamos a los socios dueños con un Panel Maestro global que cruza los ingresos de toda la plaza, mientras que damos a cada Gerente un panel "aislado" y restringido para que asienten bitácoras operativas.</p>
+                    <ul class="text-xs text-gray-500 space-y-2 font-medium">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-corp-500"></div> Botón de Exportación a Excel</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-corp-500"></div> Bitácora Diaria Interactiva</li>
+                    </ul>
+                </div>
+                <!-- Oferta 3 -->
+                <div class="glass glass-card p-10 rounded-2xl text-left transition duration-300">
+                    <div class="w-14 h-14 rounded-full bg-corp-800 flex items-center justify-center mb-6 text-2xl border border-corp-800/50 shadow-inner">📱</div>
+                    <h4 class="text-2xl text-white font-bold mb-4">SEO & Automatización Host</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-6">Insertamos a los tres restaurantes en los motores de búsqueda de todo Mérida y conectamos botones de WhatsApp directos para vaciar al cliente directo en la libreta de reservas del encargado en turno.</p>
+                    <ul class="text-xs text-gray-500 space-y-2 font-medium">
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-green-500"></div> Google Maps JSON-SEO local</li>
+                        <li class="flex items-center gap-2"><div class="w-1.5 h-1.5 rounded-full bg-green-500"></div> Redirecciones WhatsApp Business</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 3: Beneficios Reales/ROI -->
+    <section id="beneficios" class="py-24 bg-corp-800/50 border-t border-b border-corp-800 relative">
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center reveal">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded bg-corp-900 border border-gray-700 text-xs font-bold tracking-widest uppercase text-corp-gold mb-6 shadow-md">
+                    <span class="w-2 h-2 rounded-full bg-corp-gold animate-pulse"></span>
+                    Retorno de Inversión
+                </div>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-8">Los beneficios claros de invertir en un ecosistema robusto.</h2>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 shrink-0 rounded-full bg-corp-900 flex items-center justify-center border border-gray-700 text-emerald-400 font-bold text-xl group-hover:bg-emerald-500/10 transition">1</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg mb-1">Ahorro Administrativo Severo</h4>
+                            <p class="text-gray-400 text-sm font-light leading-relaxed">Reduzcan el tiempo perdido consolidando hojas de Excel dispersas de cada gerente. Todo vive en un solo panel corporativo global a un clic de distancia.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 shrink-0 rounded-full bg-corp-900 flex items-center justify-center border border-gray-700 text-emerald-400 font-bold text-xl group-hover:bg-emerald-500/10 transition">2</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg mb-1">Impacto Cruzado (Cross-Selling)</h4>
+                            <p class="text-gray-400 text-sm font-light leading-relaxed">El cliente que entra a la web a revisar "Moses" verá en el pie de página que "Toro Negro" es su hermano corporativo justo al lado. Retenemos el capital dentro de la plaza.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 group">
+                        <div class="w-12 h-12 shrink-0 rounded-full bg-corp-900 flex items-center justify-center border border-gray-700 text-emerald-400 font-bold text-xl group-hover:bg-emerald-500/10 transition">3</div>
+                        <div>
+                            <h4 class="text-white font-bold text-lg mb-1">Independencia Operativa y Cero Comisiones</h4>
+                            <p class="text-gray-400 text-sm font-light leading-relaxed">Las plataformas de delivery y reservas externas quitan comisión por mesa. Nuestro sistema es propio, de ustedes. Su base de datos de reservaciones y clientes ahora les pertenece 100%.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative flex justify-center lg:justify-end reveal">
+                <!-- Decorative Frame overlay -->
+                <div class="absolute inset-0 border-2 border-corp-800 rounded-3xl transform rotate-3 scale-105 z-0"></div>
+                <!-- Main Feature Card -->
+                <div class="glass p-8 rounded-3xl w-full max-w-md relative z-10 shadow-2xl shadow-black">
+                    <div class="flex items-center gap-4 mb-8 pb-6 border-b border-white/10">
+                        <div class="w-16 h-16 rounded-full bg-corp-900 flex items-center justify-center text-2xl font-bold text-corp-gold shadow-inner border border-gray-700">G.B</div>
+                        <div>
+                            <h4 class="text-lg text-white font-bold">Portal Directivo</h4>
+                            <span class="text-xs text-green-400 bg-green-400/10 px-2 py-1 rounded font-bold uppercase tracking-widest">En Línea</span>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-corp-900 p-4 rounded-xl flex justify-between items-center border border-gray-700/50">
+                            <span class="text-gray-400 text-sm font-semibold">Ventas Generales de la Plaza Hoy</span>
+                            <span class="text-white font-bold text-lg">$125,800</span>
+                        </div>
+                        <div class="bg-corp-900 p-4 rounded-xl flex justify-between items-center border border-gray-700/50">
+                            <span class="text-gray-400 text-sm font-semibold">Toro Negro - Reservas Mesas</span>
+                            <span class="text-corp-gold font-bold text-lg">18 / 20</span>
+                        </div>
+                        <div class="bg-corp-900 p-4 rounded-xl flex justify-between items-center border border-gray-700/50">
+                            <span class="text-gray-400 text-sm font-semibold">Mariscos - Nivel Satisfacción GM</span>
+                            <span class="text-white font-bold text-lg flex items-center gap-1">4.9 <span class="text-yellow-400 text-sm">★</span></span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full py-4 mt-8 rounded-xl bg-corp-500 hover:bg-corp-600 text-white font-bold tracking-widest uppercase text-xs transition border border-blue-400/30">Visión Panorámica de Dueños</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 4: Facturacion Libre (CFDI) -->
+    <section id="cfdi" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-corp-900 z-0"></div>
+        <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-20 items-center reveal relative z-10">
+            <div class="order-2 md:order-1 glass p-10 rounded-3xl shadow-2xl relative">
+                 <div class="absolute -top-6 left-10 bg-corp-500 text-white text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest shadow-lg">La Joya de la Corona</div>
+                 <h4 class="text-2xl font-serif text-white font-bold mb-8 text-center border-b border-white/10 pb-6">Auto-Facturación Cero Estrés</h4>
+                 
+                 <div class="space-y-5">
+                     <div class="flex items-center gap-4 bg-corp-900/50 p-4 rounded-xl border border-gray-700 hover:border-corp-500 transition">
+                         <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bold text-gray-400 shrink-0">1</div>
+                         <p class="text-sm font-light text-gray-300">Cajera en piso imprime y entrega Ticket con <strong class="text-white font-normal">#Folio</strong> y <strong class="text-white font-normal">Clave Privada</strong>.</p>
+                     </div>
+                     <div class="flex items-center gap-4 bg-corp-900/50 p-4 rounded-xl border border-gray-700 hover:border-corp-500 transition">
+                         <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center font-bold text-gray-400 shrink-0">2</div>
+                         <p class="text-sm font-light text-gray-300">El cliente, desde su celular o casa, ingresa al enlace corporativo oficial de <strong>/facturacion</strong> en menos de 30 días.</p>
+                     </div>
+                     <div class="flex items-center gap-4 bg-corp-500/10 p-4 rounded-xl border border-corp-500 transition relative overflow-hidden">
+                         <div class="absolute right-0 top-0 w-1 h-full bg-corp-500"></div>
+                         <div class="w-10 h-10 rounded-full bg-corp-500 flex items-center justify-center font-bold text-white shrink-0 shadow-[0_0_15px_rgba(59,130,246,0.5)]">3</div>
+                         <p class="text-sm font-semibold text-white">Nuestra Web enlaza la API Nacional PAC, SAT Sella y libera archivo XML/PDF <strong>en 3 segundos directo al correo.</strong></p>
+                     </div>
+                 </div>
+            </div>
+            
+            <div class="order-1 md:order-2">
+                <h3 class="text-corp-gold font-bold tracking-widest text-xs uppercase mb-3">Liberando Tiempos Operativos</h3>
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6 leading-tight">La Emisión CFDI 4.0 Desatendida</h2>
+                <div class="w-16 h-1 bg-corp-500 mb-8 rounded-full"></div>
+                <p class="text-lg leading-relaxed mb-8 font-light text-gray-400">Las "discusiones" de caja, recolecciones de Constancias de Situación Fiscal por WhatsApp y los cuellos de botella se terminaron.</p>
+                <div class="p-6 border-l-4 border-corp-gold bg-corp-800/30 mb-8">
+                    <p class="text-lg italic text-gray-300 font-serif">"Al tener un portal de facturación de Auto-servicio centralizado, le regresaremos cada semana múltiples horas contables operativas a su staff para que se dediquen a lo verdaderamente importante: <strong class="text-white font-sans text-xl font-bold">Vender.</strong>"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Slide 5: Demos -->
+    <section id="demos" class="py-32 relative bg-[url('https://www.transparenttextures.com/patterns/black-linen-2.png')]">
+        <div class="max-w-6xl mx-auto px-6 reveal text-center">
+            <h3 class="text-corp-500 font-bold tracking-[0.3em] text-sm uppercase mb-4">La Prueba en Vivo</h3>
+            <h2 class="text-5xl font-serif font-bold text-white mb-8">Navegación del Ecosistema</h2>
+            <p class="text-xl text-gray-400 mb-16 max-w-2xl mx-auto font-light leading-relaxed">Hablar es barato. Hemos pre-construido una fase Alpha navegable y estética 100% activa. Selecciona una puerta para entrar al futuro de Grupo Benedetta.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <a href="./index.html" class="group relative px-6 py-6 bg-corp-800 border border-gray-700 rounded-2xl hover:bg-corp-500 transition duration-300 flex flex-col items-center justify-center gap-3 overflow-hidden shadow-lg hover:shadow-corp-500/25">
+                    <span class="text-4xl group-hover:scale-125 transition duration-500">🏢</span>
+                    <span class="text-white font-bold uppercase tracking-wider text-sm">El Portal General</span>
+                </a>
+                
+                <a href="./facturacion/index.html" class="group relative px-6 py-6 bg-corp-800 border border-gray-700 rounded-2xl hover:bg-white transition duration-300 flex flex-col items-center justify-center gap-3 overflow-hidden shadow-lg">
+                    <span class="text-4xl group-hover:scale-125 transition duration-500">🧾</span>
+                    <span class="text-gray-300 group-hover:text-corp-900 font-bold uppercase tracking-wider text-sm transition">Facturación CFDI</span>
+                </a>
+
+                <a href="./admin/master/index.html" class="group relative px-6 py-6 border-2 border-corp-gold bg-transparent rounded-2xl hover:bg-corp-gold transition duration-300 flex flex-col items-center justify-center gap-3 overflow-hidden shadow-[0_0_20px_rgba(212,175,55,0.15)] hover:shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+                    <span class="text-4xl group-hover:scale-125 transition duration-500">📈</span>
+                    <span class="text-corp-gold group-hover:text-corp-900 font-bold uppercase tracking-wider text-sm transition">Dashboards & Excel</span>
+                </a>
+            </div>
+            
+            <p class="mt-16 text-sm text-gray-600 tracking-widest uppercase">Arquitectura Privilegiada Reservada MMXVI — Para Evaluación de Socios.</p>
+        </div>
+    </section>
+
+    <!-- Floor decor -->
+    <div class="h-2 w-full bg-gradient-to-r from-corp-900 via-corp-gold to-corp-900"></div>
+
+    <script>
+        // Reveal elements on scroll effectively
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        function init() { reveal(); }
+        window.onload = init;
+        
+        // Progress bar smooth sync
+        window.addEventListener('scroll', () => {
+            const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+            let scrollPercent = 0;
+            if(documentHeight > 0) scrollPercent = window.scrollY / documentHeight;
+            document.getElementById('progressBar').style.transform = `scaleX(${scrollPercent})`;
+            
+            // Navbar aesthetic shift 
+            if(window.scrollY > 50) {
+                document.querySelector('nav').classList.add('shadow-lg', 'bg-corp-900/95');
+                document.querySelector('nav').classList.remove('bg-corp-900/80');
+            } else {
+                document.querySelector('nav').classList.remove('shadow-lg', 'bg-corp-900/95');
+                document.querySelector('nav').classList.add('bg-corp-900/80');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariscos de Mazatlán - El Auténtico Sabor Sinaloense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        mazatlan: {
+                            navy: '#0f172a',
+                            blue: '#1e3a8a',
+                            light: '#f8fafc',
+                            red: '#dc2626',
+                            sand: '#f3f4f6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .nav-scrolled { background: white; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-mazatlan-light text-slate-800 font-sans antialiased">
+
+    <!-- Navbar Clásico -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur shadow-sm py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="flex items-center gap-3 group text-mazatlan-navy font-bold tracking-widest uppercase text-sm md:text-lg">
+                <span class="text-mazatlan-red">&larr;</span> 
+                <span>Mariscos <span class="text-mazatlan-blue">de Mazatlán</span></span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-xs font-bold tracking-widest text-mazatlan-navy uppercase">
+                <a href="#especialidades" class="hover:text-mazatlan-red transition py-2">Especialidades</a>
+                <a href="#historia" class="hover:text-mazatlan-red transition py-2">Nuestra Esencia</a>
+                <a href="menu.html" class="px-6 py-2 bg-mazatlan-blue text-white rounded hover:bg-mazatlan-navy transition">Menú Completo</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Elegancia Tradicional) -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-mazatlan-navy">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-mazatlan-navy via-mazatlan-navy/80 to-transparent opacity-90 z-10"></div>
+            <img src="../assets/img/mariscos-hero.png" alt="Platillo de Mariscos" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="relative z-20 text-left px-6 w-full max-w-7xl mx-auto reveal">
+            <div class="inline-block px-3 py-1 mb-6 border-l-4 border-mazatlan-red text-gray-300 text-xs font-bold tracking-[0.3em] uppercase">El Auténtico Sabor del Puerto</div>
+            <h1 class="text-5xl md:text-8xl font-serif text-white mb-6 leading-tight">Tradición<br>Sinaloense.</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 font-normal max-w-xl">Llevando la riqueza del Mar de Cortés a la península de Yucatán. Ingredientes frescos, recetas familiares y un ambiente inigualable.</p>
+            <div class="flex flex-wrap gap-4">
+                <a href="menu.html" class="px-8 py-4 bg-mazatlan-red text-white font-bold uppercase tracking-widest text-sm hover:bg-red-700 transition">Conoce el Menú</a>
+                <a href="#reservas" class="px-8 py-4 bg-transparent border border-white text-white font-bold uppercase tracking-widest text-sm hover:bg-white hover:text-mazatlan-navy transition">Reservar Ahora</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- La Historia / Esencia Corta -->
+    <section id="historia" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center reveal">
+            <div class="order-2 md:order-1 flex justify-center">
+                <div class="relative w-full max-w-md">
+                    <!-- Marco decorativo -->
+                    <div class="absolute inset-0 border-2 border-mazatlan-blue translate-x-6 translate-y-6 z-0"></div>
+                    <img src="../assets/img/mariscos-menu.png" alt="Ingredientes Frescos" class="relative z-10 w-full object-cover h-[600px] shadow-2xl">
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <h2 class="text-mazatlan-red font-bold tracking-[0.2em] text-xs uppercase mb-4 border-b border-gray-200 inline-block pb-2">Nuestra Filosofía</h2>
+                <h3 class="text-4xl md:text-6xl font-serif text-mazatlan-navy mb-8 leading-tight">Calidad que se<br>siente en el mar.</h3>
+                <p class="text-gray-600 mb-6 font-light leading-relaxed text-lg">Nos enorgullece presentar la auténtica cocina de mar con la receta secreta de la familia. Respetamos el producto local mientras importamos las especias exactas que dan vida al verdadero aguachile y al taco estilo gobernador.</p>
+                <p class="text-mazatlan-navy font-semibold mb-10">Un ambiente diseñado para disfrutar en familia, con amigos, o en reuniones de negocios.</p>
+                
+                <a href="menu.html" class="inline-flex items-center gap-2 text-mazatlan-blue font-bold uppercase tracking-widest hover:text-mazatlan-red transition text-sm">
+                    Ver nuestra carta <span class="text-lg">&rarr;</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Especialidades (Grid limpia y formal) -->
+    <section id="especialidades" class="py-24 bg-mazatlan-sand">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-mazatlan-red font-bold tracking-[0.2em] text-xs uppercase mb-2">Lo Más Buscado</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-mazatlan-navy">Clásicos Inolvidables</h3>
+                <div class="w-16 h-1 bg-mazatlan-blue mx-auto mt-6"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+                <!-- Card 1 -->
+                <div class="bg-white group overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="h-64 bg-slate-200 overflow-hidden relative">
+                        <!-- Pseudo imagen -->
+                        <div class="absolute inset-0 bg-mazatlan-navy opacity-5 group-hover:opacity-20 transition"></div>
+                        <div class="w-full h-full flex items-center justify-center text-5xl">🍋</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-xl font-bold text-mazatlan-navy mb-3">Aguachile Negro Tradicional</h4>
+                        <p class="text-gray-500 font-light text-sm mb-4">La verdadera joya. Camarón mariposa curtido estrictamente en limón y nuestro recado negro de la casa.</p>
+                        <span class="text-mazatlan-blue font-bold tracking-widest">$230 MXN</span>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white group overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="h-64 bg-slate-200 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-mazatlan-navy opacity-5 group-hover:opacity-20 transition"></div>
+                        <div class="w-full h-full flex items-center justify-center text-5xl">🔥</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-xl font-bold text-mazatlan-navy mb-3">Pulpo Zarandeado</h4>
+                        <p class="text-gray-500 font-light text-sm mb-4">Tentáculos gigantes asados a las brasas, montados sobre aderezo de chiles secos y acompañamiento.</p>
+                        <span class="text-mazatlan-blue font-bold tracking-widest">$380 MXN</span>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white group overflow-hidden shadow-sm hover:shadow-xl transition duration-300">
+                    <div class="h-64 bg-slate-200 overflow-hidden relative">
+                        <div class="absolute inset-0 bg-mazatlan-navy opacity-5 group-hover:opacity-20 transition"></div>
+                        <div class="w-full h-full flex items-center justify-center text-5xl">🌮</div>
+                    </div>
+                    <div class="p-8 text-center">
+                        <h4 class="text-xl font-bold text-mazatlan-navy mb-3">Taco Costra "Gobernador"</h4>
+                        <p class="text-gray-500 font-light text-sm mb-4">Costra de queso dorado relleno de machaca de camarón en tortilla de maíz hecha a mano.</p>
+                        <span class="text-mazatlan-blue font-bold tracking-widest">$85 MXN / pza</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center reveal">
+                <a href="menu.html" class="px-8 py-3 border-2 border-mazatlan-navy text-mazatlan-navy font-bold uppercase tracking-widest text-sm hover:bg-mazatlan-navy hover:text-white transition">Ver Todo el Menú</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ubicacion & CTA Formal -->
+    <section id="reservas" class="py-24 bg-mazatlan-navy text-white text-center">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <h2 class="text-4xl md:text-5xl font-serif mb-6 text-white">Te Esperamos Hoy</h2>
+            <p class="text-lg text-gray-400 font-light mb-12">Estamos ubicados en Plaza Benedetta, Mérida. Contamos con áreas privadas para eventos y terraza climatizada para tu mayor confort.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="https://maps.app.goo.gl/CfiVeAnQpctZrHmv6" target="_blank" class="px-8 py-4 bg-mazatlan-red text-white flex items-center justify-center gap-2 font-bold tracking-widest text-sm uppercase hover:bg-red-700 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Ver en Mapa
+                </a>
+                <a href="#" class="px-8 py-4 bg-transparent border border-gray-400 text-white flex items-center justify-center gap-2 font-bold tracking-widest text-sm uppercase hover:border-white hover:bg-white/10 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    Reservar Mesa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#0b1221] py-8 text-center text-gray-500 text-xs tracking-widest uppercase">
+        <p>&copy; 2026 Mariscos de Mazatlán - Corporativo Benedetta.</p>
+    </footer>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

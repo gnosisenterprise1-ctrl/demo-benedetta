@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Toro Negro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Cinzel:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Montserrat', 'sans-serif'], serif: ['Cinzel', 'serif'] },
+                    colors: { toro: { charcoal: '#1a1a1a', gold: '#D4AF37', blood: '#8a0303', mute: '#2a2a2a' } }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-toro-charcoal text-gray-300 font-sans antialiased">
+
+    <!-- Navbar Minimal -->
+    <nav class="bg-black/80 backdrop-blur-md fixed w-full z-50 border-b border-white/10 py-4">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-serif font-bold text-xl text-toro-gold border-b border-transparent hover:border-toro-gold transition uppercase tracking-widest">Toro Negro</a>
+            <div class="space-x-4 text-xs font-semibold text-gray-400 tracking-[0.2em] uppercase">
+                <a href="index.html" class="hover:text-white transition">Volver</a>
+            </div>
+        </div>
+    </nav>
+
+    <br><br><br>
+    <main class="max-w-5xl mx-auto py-16 px-6">
+        <div class="text-center mb-20 animate-fade-in-up">
+            <h2 class="text-toro-gold text-sm tracking-[0.3em] uppercase mb-4">La Colección</h2>
+            <h1 class="text-5xl md:text-6xl font-serif text-white mb-6 uppercase">Menú Principal</h1>
+            <div class="w-16 h-1 bg-toro-gold mx-auto opacity-50"></div>
+        </div>
+
+        <div class="space-y-24">
+            
+            <!-- Cortes Primarios -->
+            <section>
+                <h2 class="text-3xl font-serif text-white mb-10 text-center uppercase tracking-widest border-b border-white/10 pb-4">Cortes Premium (USDA Prime)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-12">
+                    
+                    <div>
+                        <div class="flex justify-between items-end border-b border-white/20 pb-2 mb-3">
+                            <h3 class="font-serif text-xl text-toro-gold uppercase">Tomahawk (Para Compartir)</h3>
+                            <span class="font-sans text-white font-bold tracking-widest">$2,400</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">Corte transversal con hueso de 1.2 kg. Alta marmolación, añejado en seco durante 35 días. Terminado en costra de sal de mar flameado en su mesa con romero.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-end border-b border-white/20 pb-2 mb-3">
+                            <h3 class="font-serif text-xl text-toro-gold uppercase">New York Strip 400g</h3>
+                            <span class="font-sans text-white font-bold tracking-widest">$850</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">Clásico americano, equilibrio perfecto entre sabor y textura de la res. Se sugiere término medio, servido sobre mantequilla clarificada.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-end border-b border-white/20 pb-2 mb-3">
+                            <h3 class="font-serif text-xl text-toro-gold uppercase">Rib Eye Wagyu (A5) 300g</h3>
+                            <span class="font-sans text-white font-bold tracking-widest">$3,200</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">Auténtica carne japonesa importada. Exquisita fusión de grasa insaturada que se derrite en el paladar. Una experiencia indulgente única.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-end border-b border-white/20 pb-2 mb-3">
+                            <h3 class="font-serif text-xl text-toro-gold uppercase">Corazón de Filete 250g</h3>
+                            <span class="font-sans text-white font-bold tracking-widest">$720</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-400 leading-relaxed">El corte más magro y suave de la casa. Servido con reducción de vino tinto y chalotas confitadas a baja temperatura.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Mixología -->
+            <section>
+                <div class="relative bg-toro-mute p-10 md:p-16 border border-white/5 shadow-2xl">
+                    <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/dark-fish-skin.png')] opacity-10"></div>
+                    <div class="relative z-10">
+                        <h2 class="text-2xl font-serif text-white mb-2 uppercase tracking-widest text-center">Mixología de Autor</h2>
+                        <h3 class="text-sm text-toro-gold tracking-[0.2em] mb-12 text-center uppercase">Creaciones Inéditas</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center text-sm">
+                            <div class="p-6 border border-white/10 hover:border-toro-gold transition cursor-default">
+                                <h4 class="font-bold text-white mb-2 uppercase tracking-wider">Sangre de Toro</h4>
+                                <p class="text-gray-400 font-light mb-3">Mezcal joven, jamaica infusionada con chile ancho, licor de cassis y corona de sal negra.</p>
+                                <span class="text-toro-gold">$250</span>
+                            </div>
+                            <div class="p-6 border border-white/10 hover:border-toro-gold transition cursor-default">
+                                <h4 class="font-bold text-white mb-2 uppercase tracking-wider">Humareda Old Fashioned</h4>
+                                <p class="text-gray-400 font-light mb-3">Bourbon fat-washed con tocino, sirope de maple grado A, bitter aromático ahumado frente a usted.</p>
+                                <span class="text-toro-gold">$280</span>
+                            </div>
+                            <div class="p-6 border border-white/10 hover:border-toro-gold transition cursor-default">
+                                <h4 class="font-bold text-white mb-2 uppercase tracking-wider">Oro Negro</h4>
+                                <p class="text-gray-400 font-light mb-3">Ginebra botánica, carbón activado, piel de limón amarillo y tónica mediterránea.</p>
+                                <span class="text-toro-gold">$230</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sides & Complementos -->
+            <section>
+                <h2 class="text-2xl font-serif text-white mb-10 text-center uppercase tracking-widest border-b border-toro-gold/30 pb-4 inline-block mx-auto flex justify-center w-full">Complementos</h2>
+                <ul class="max-w-2xl mx-auto space-y-4">
+                    <li class="flex justify-between border-b border-dashed border-gray-600 pb-2 group">
+                        <span class="text-gray-300 font-light group-hover:text-white transition">Papas Trufadas con Parmesano Reggiano</span>
+                        <span class="text-toro-gold font-bold">$180</span>
+                    </li>
+                    <li class="flex justify-between border-b border-dashed border-gray-600 pb-2 group">
+                        <span class="text-gray-300 font-light group-hover:text-white transition">Mac & Cheese de Langosta</span>
+                        <span class="text-toro-gold font-bold">$340</span>
+                    </li>
+                    <li class="flex justify-between border-b border-dashed border-gray-600 pb-2 group">
+                        <span class="text-gray-300 font-light group-hover:text-white transition">Espárragos Parrillados al Limón</span>
+                        <span class="text-toro-gold font-bold">$150</span>
+                    </li>
+                    <li class="flex justify-between border-b border-dashed border-gray-600 pb-2 group">
+                        <span class="text-gray-300 font-light group-hover:text-white transition">Puré de Papa Rústico con Mantequilla Ahumada</span>
+                        <span class="text-toro-gold font-bold">$140</span>
+                    </li>
+                </ul>
+            </section>
+
+        </div>
+
+        <div class="mt-24 text-center">
+            <a href="index.html#reservas" class="inline-block px-12 py-5 bg-toro-gold text-toro-charcoal font-bold tracking-[0.2em] text-sm uppercase hover:bg-white transition shadow-[0_0_20px_rgba(212,175,55,0.4)]">Asegurar mi Mesa</a>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/10 mt-16 py-8 text-center bg-black/50">
+        <p class="text-xs text-gray-600 tracking-widest uppercase">&copy; 2026 Toro Negro Steakhouse. Todos los precios están en MXN.</p>
+    </footer>
+</body>
+</html>

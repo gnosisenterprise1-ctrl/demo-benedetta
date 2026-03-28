@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Mariscos de Mazatlán</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;800&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'], serif: ['Playfair Display', 'serif'] },
+                    colors: {
+                        beach: { sand: '#FDFBF7', shell: '#F5E6D3', teal: '#14B8A6', ocean: '#0F766E', coral: '#F97316', wood: '#78350F' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-gray-800 font-sans antialiased">
+
+    <!-- Navbar Minimal -->
+    <nav class="bg-beach-sand/90 backdrop-blur-md fixed w-full z-50 border-b border-beach-shell py-4">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="index.html" class="font-bold text-xl text-beach-ocean uppercase tracking-widest border-b-2 border-transparent hover:border-beach-teal transition">Mariscos de MZT</a>
+            <div class="space-x-4 text-xs font-semibold text-beach-wood tracking-[0.2em] uppercase">
+                <a href="index.html" class="hover:text-beach-coral transition">Volver al Inicio</a>
+            </div>
+        </div>
+    </nav>
+
+    <br><br><br>
+    <main class="max-w-5xl mx-auto py-16 px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-beach-teal text-sm tracking-[0.3em] uppercase mb-4 font-bold">Carta Fresca</h2>
+            <h1 class="text-5xl md:text-7xl font-serif text-beach-wood mb-6">El Menú</h1>
+            <div class="w-16 h-1 bg-beach-coral mx-auto rounded-full"></div>
+        </div>
+
+        <div class="space-y-20">
+            
+            <!-- Barra Fría -->
+            <section>
+                <h2 class="text-3xl font-bold text-beach-ocean mb-10 border-l-4 border-beach-teal pl-4 uppercase tracking-wider">Barra Fría</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                    
+                    <div class="group">
+                        <div class="flex justify-between items-end border-b border-beach-shell pb-2 mb-2">
+                            <h3 class="font-bold text-lg text-beach-wood">Ceviche Peruano Estilo MZT</h3>
+                            <span class="font-bold text-beach-coral text-lg">$210</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500 leading-relaxed">Pescado blanco curado en exótica leche de tigre, grano de elote dulce, camote caramelizado y un toque de habanero suave.</p>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between items-end border-b border-beach-shell pb-2 mb-2">
+                            <h3 class="font-bold text-lg text-beach-wood">Torre Mar de Cortés</h3>
+                            <span class="font-bold text-beach-coral text-lg">$340</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500 leading-relaxed">Impresionante torre cilíndrica de callo de hacha, pulpo cocido, camarón crudo y aguacate bañado en salsa negra secreta.</p>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between items-end border-b border-beach-shell pb-2 mb-2">
+                            <h3 class="font-bold text-lg text-beach-wood">Ostiones Rockefeller (1/2 Docena)</h3>
+                            <span class="font-bold text-beach-coral text-lg">$280</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500 leading-relaxed">Frescos en su concha, gratinados con suave cama de espinacas a la crema, tocino crujiente y parmesano.</p>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex justify-between items-end border-b border-beach-shell pb-2 mb-2">
+                            <h3 class="font-bold text-lg text-beach-wood">Aguachile Negro</h3>
+                            <span class="font-bold text-beach-coral text-lg">$230</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500 leading-relaxed">Camarón cristal bañado en recado negro cítrico originario de la península pero con el fuego sinaloense.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Barra Caliente -->
+            <section class="bg-beach-sand p-10 md:p-14 rounded-3xl border border-beach-shell">
+                <h2 class="text-3xl font-bold text-beach-wood mb-10 text-center uppercase tracking-wider">Cocina Caliente</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-beach-shell transition hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-beach-ocean">Tacos Costra de Camarón (3)</h3>
+                            <span class="bg-beach-shell px-3 py-1 rounded-full font-bold text-beach-wood">$220</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500">Nuestros clásicos. Queso caramelizado en plancha envolviendo jugosos camarones adobados en tortillas de maíz hechas a mano.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-beach-shell transition hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-beach-ocean">Pulpo Zarandeado al Carbón</h3>
+                            <span class="bg-beach-shell px-3 py-1 rounded-full font-bold text-beach-wood">$380</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500">Tentáculos suaves marinados en mayonesa de chiles secos y especias, parrillado lentamente, acompañado de arroz azafrán.</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-beach-shell transition hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-beach-ocean">Pasta Frutos del Mar</h3>
+                            <span class="bg-beach-shell px-3 py-1 rounded-full font-bold text-beach-wood">$290</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500">Fettuccine aldente salteado en cremosa salsa de vino blanco con mejillones, calamar, camarón y toque de chile quebrado.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-beach-shell transition hover:-translate-y-1 hover:shadow-md">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg text-beach-ocean">Pescado a la Talla (1.2 kg)</h3>
+                            <span class="bg-beach-shell px-3 py-1 rounded-full font-bold text-beach-wood">$450</span>
+                        </div>
+                        <p class="text-sm font-light text-gray-500">Para compartir. Huachinango fresco abierto en mariposa, adobo rojo y adobo verde. Horneado a la leña.</p>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <div class="mt-24 text-center">
+            <a href="index.html#contacto" class="inline-block px-12 py-5 bg-beach-teal text-white font-bold tracking-[0.2em] rounded-full text-sm uppercase hover:bg-beach-ocean transition shadow-xl">Visítanos Hoy</a>
+        </div>
+    </main>
+
+    <footer class="bg-beach-ocean mt-16 py-10 text-center text-beach-shell">
+        <p class="text-xs tracking-widest uppercase opacity-70">&copy; 2026 Mariscos de Mazatlán. Beach Club & Restaurant.</p>
+    </footer>
+</body>
+</html>

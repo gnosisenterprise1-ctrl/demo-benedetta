@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporativo Moses • Mariscos de Mazatlán • Toro Negro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        corporate: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            100: '#F3F4F6'
+                        },
+                        moses: '#A16207', 
+                        mariscos: '#0369A1',
+                        toro: '#7F1D1D'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Custom hover zoom for cards */
+        .concept-card:hover .bg-img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-corporate-900 text-white font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 glass" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold tracking-widest uppercase">Grupo <span class="text-gray-400">Benedetta</span></a>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide">
+                <a href="#conceptos" class="hover:text-gray-300 transition">Conceptos</a>
+                <a href="facturacion/index.html" class="hover:text-gray-300 transition">Facturación</a>
+                <a href="admin/master/index.html" class="hover:text-gray-300 transition text-gray-400">Acceso Socios</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0 flex">
+            <!-- Split backgrounds for the 3 concepts -->
+            <div class="w-1/3 h-full bg-cover bg-center brightness-50" style="background-image: url('assets/img/moses-hero.png');"></div>
+            <div class="w-1/3 h-full bg-cover bg-center brightness-50" style="background-image: url('assets/img/mariscos-hero.png');"></div>
+            <div class="w-1/3 h-full bg-cover bg-center brightness-50" style="background-image: url('assets/img/toronegro-hero.png');"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-corporate-900 via-transparent to-corporate-900 opacity-90"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+            <h2 class="text-sm md:text-base font-semibold tracking-[0.3em] text-gray-300 mb-4 uppercase">Moses • Mariscos de Mazatlán • Toro Negro</h2>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold leading-tight mb-6">Experiencias Gastronómicas Excepcionales</h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl mx-auto">Tres conceptos únicos, una misma visión de excelencia. Descubre nuestros espacios diseñados para cautivar todos tus sentidos.</p>
+            <a href="#conceptos" class="inline-block px-8 py-4 bg-white text-corporate-900 font-bold uppercase tracking-wider text-sm hover:bg-gray-200 transition-colors rounded-full transition transform hover:scale-105">
+                Explorar Conceptos
+            </a>
+        </div>
+    </header>
+
+    <!-- Concepts Section -->
+    <section id="conceptos" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="text-3xl md:text-5xl font-serif font-bold mb-4">Nuestros Destinos</h2>
+            <div class="w-24 h-1 bg-gray-500 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Moses -->
+            <a href="moses/index.html" class="concept-card group relative block h-96 rounded-2xl overflow-hidden reveal transition shadow-lg">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 bg-img" style="background-image: url('assets/img/moses-hero.png');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full">
+                    <span class="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase bg-moses/80 backdrop-blur text-white rounded-full">Cafetería & Desayunos</span>
+                    <h3 class="text-3xl font-serif font-bold mb-2">Moses café</h3>
+                    <p class="text-sm text-gray-300 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">Un espacio cálido y acogedor para comenzar tu día con el mejor café de especialidad.</p>
+                </div>
+            </a>
+
+            <!-- Mariscos -->
+            <a href="mariscos/index.html" class="concept-card group relative block h-96 rounded-2xl overflow-hidden reveal transition shadow-lg delay-100">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 bg-img" style="background-image: url('assets/img/mariscos-hero.png');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full">
+                    <span class="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase bg-mariscos/80 backdrop-blur text-white rounded-full">Familia & Tradición</span>
+                    <h3 class="text-3xl font-serif font-bold mb-2">Mariscos de Mazatlán</h3>
+                    <p class="text-sm text-gray-300 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">La frescura del pacífico directo a tu mesa en un ambiente vibrante y familiar.</p>
+                </div>
+            </a>
+
+            <!-- Toro Negro -->
+            <a href="toronegro/index.html" class="concept-card group relative block h-96 rounded-2xl overflow-hidden reveal transition shadow-lg delay-200">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 bg-img" style="background-image: url('assets/img/toronegro-hero.png');"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full">
+                    <span class="inline-block px-3 py-1 mb-3 text-xs font-bold tracking-widest uppercase bg-toro/80 backdrop-blur text-white rounded-full">Steakhouse & Cena Premium</span>
+                    <h3 class="text-3xl font-serif font-bold mb-2">Toro Negro</h3>
+                    <p class="text-sm text-gray-300 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">Cortes finos, mixología de autor y un entorno elegante para noches inolvidables.</p>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Corporate links section -->
+    <section class="py-20 bg-corporate-800 border-t border-gray-700">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <h2 class="text-2xl font-semibold mb-6">Servicios Corporativos</h2>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="facturacion/index.html" class="px-6 py-4 border border-gray-600 hover:border-gray-400 hover:bg-gray-700 transition rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Portal de Facturación
+                </a>
+                <a href="admin/master/index.html" class="px-6 py-4 border border-gray-600 hover:border-gray-400 hover:bg-gray-700 transition rounded-lg flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                    Panel Administrativo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-corporate-900 py-10 text-center text-gray-500 text-sm">
+        <p>&copy; 2026 Corporativo Moses • Mariscos de Mazatlán • Toro Negro. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Scroll reveal logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+        
+        // Navbar transparency change
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-corporate-900', 'shadow-md');
+                navbar.classList.remove('glass', 'py-4');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('bg-corporate-900', 'shadow-md', 'py-3');
+                navbar.classList.add('glass', 'py-4');
+            }
+        });
+    </script>
+</body>
+</html>

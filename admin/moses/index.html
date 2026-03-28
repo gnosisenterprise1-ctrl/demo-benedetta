@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gerencia - Moses café</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            900: '#1e293b', 
+                            800: '#334155',
+                            moses: '#A16207', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex h-screen overflow-hidden">
+
+    <!-- Sidebar Local -->
+    <aside class="w-64 bg-brand-900 text-slate-300 flex flex-col hidden md:flex">
+        <div class="h-16 flex items-center px-6 font-bold text-white text-lg border-b border-brand-800 tracking-wider">
+            GERENCIA SUCURSAL
+        </div>
+        <div class="p-4 flex-grow overflow-y-auto">
+            <div class="text-xs font-semibold text-brand-moses uppercase tracking-widest mb-4 mt-2">Moses café</div>
+            
+            <a href="javascript:void(0)" class="flex items-center gap-3 px-4 py-2.5 bg-brand-800 text-white rounded-lg mb-2 border-l-4 border-brand-moses">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Operación Hoy
+            </a>
+            <a href="javascript:alert('Módulo de métricas de meseros en desarrollo.');" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 rounded-lg mb-2 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Ventas de Empleados
+            </a>
+            <a href="javascript:alert('Sección de proveedores y reportes de almacén bloqueada para gerente en turno.');" class="flex items-center gap-3 px-4 py-2.5 hover:bg-slate-800 rounded-lg mb-2 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                Inventario Crítico
+            </a>
+            <button onclick="toggleBitacora()" class="w-full flex items-center gap-3 px-4 py-2.5 mt-8 bg-brand-moses/20 text-brand-moses font-semibold hover:bg-brand-moses/30 rounded-lg border border-brand-moses/50 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Nueva Bitácora
+            </button>
+        </div>
+        
+        <div class="p-4 border-t border-brand-800 text-sm flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-brand-moses flex items-center justify-center font-bold text-white">GM</div>
+            <div>
+                <div class="font-bold text-white leading-none">Gerente Moses</div>
+                <a href="../../index.html" class="text-xs text-slate-400 hover:text-white transition mt-1 block">Volver al Portal &rarr;</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex flex-col h-full bg-slate-50 relative">
+        <!-- Topbar -->
+        <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-6 z-10 shrink-0">
+            <div class="font-semibold text-brand-moses flex items-center gap-4 text-xl">
+                Corte Preventivo Local
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="toggleBitacora()" class="bg-brand-moses hover:bg-amber-800 text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition md:hidden">
+                    Registro +
+                </button>
+                <button onclick="exportToExcel()" class="bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition">
+                    <svg class="w-4 h-4 hidden sm:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Descargar CSV
+                </button>
+            </div>
+        </header>
+
+        <!-- Container -->
+        <div class="flex-grow p-6 overflow-y-auto">
+            
+            <!-- Local KPIs -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <!-- Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 border-t-4 border-t-brand-moses">
+                    <div class="text-xs text-slate-500 font-bold tracking-wider uppercase mb-1">Ventas del Turno</div>
+                    <div class="text-3xl font-bold text-slate-800 flex items-end gap-2">
+                        $24,500 <span class="text-sm text-emerald-500 font-semibold mb-1">+5% vs Ayer</span>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <div class="text-xs text-slate-500 font-bold tracking-wider uppercase mb-1">Tickets Abiertos</div>
+                    <div class="text-3xl font-bold text-slate-800">12 
+                        <span class="text-sm text-slate-400 font-medium mb-1">($4,200 en piso)</span>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <div class="text-xs text-slate-500 font-bold tracking-wider uppercase mb-1">Ocupación / Aforo</div>
+                    <div class="text-3xl font-bold text-slate-800 flex items-end gap-2">
+                        85% <span class="text-sm text-brand-moses font-medium mb-1">(18/22 Mesas)</span>
+                    </div>
+                </div>
+                <!-- Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-5">
+                    <div class="text-xs text-slate-500 font-bold tracking-wider uppercase mb-1">Staff Activo</div>
+                    <div class="text-3xl font-bold text-slate-800 flex items-end gap-2 text-brand-moses">
+                        8 <span class="text-sm text-slate-400 mb-1">(5 piso, 3 cocina)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Operative detail y Bitácora -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="font-bold text-slate-800 mb-6 text-lg">Top Productos Vendidos Hoy</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <span class="font-semibold text-slate-600">1. Chilaquiles Suizos (Pza)</span>
+                            <span class="font-bold text-slate-800">34 vendidos</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <span class="font-semibold text-slate-600">2. Cappuccino Doble</span>
+                            <span class="font-bold text-slate-800">41 vendidos</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b pb-2">
+                            <span class="font-semibold text-slate-600">3. Toast de Aguacate Trufado</span>
+                            <span class="font-bold text-slate-800">18 vendidos</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-bold text-slate-800 text-lg">Resumen de Bitácora</h3>
+                        <span class="text-xs text-slate-400">Últimos Registros</span>
+                    </div>
+                    <div class="space-y-4 h-48 overflow-y-auto pr-2" id="logContainer">
+                        <div class="bg-slate-50 p-3 rounded border border-slate-100">
+                            <div class="text-xs text-slate-400 mb-1">Hoy 08:30 AM - Apertura</div>
+                            <p class="text-sm text-slate-700">Apertura sin novedad. Caja en $2,000 MXN fondo. Faltó mesera Ana, se cubrió su zona.</p>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded border border-slate-100">
+                            <div class="text-xs text-slate-400 mb-1">Ayer 11:30 PM - Cierre</div>
+                            <p class="text-sm text-slate-700">Corte correcto, todo limpio. Se apagaron congeladores de la barra 2 accidentalmente pero se corrigió.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="grid grid-cols-1 gap-6 pb-12">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                    <h3 class="font-bold text-brand-900 mb-6">Tráfico de Gente por Hora (Local)</h3>
+                    <div class="w-full relative h-[300px]">
+                        <canvas id="trafficChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal Bitácora Diaria -->
+        <div id="bitacoraModal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="bg-white rounded-2xl shadow-2xl w-full max-w-lg p-6 transform scale-95 transition-transform duration-300" id="bitacoraPanel">
+                <div class="flex justify-between items-center border-b pb-4 mb-4">
+                    <h2 class="text-xl font-bold text-slate-800">Nuevo Registro (Bitácora)</h2>
+                    <button onclick="toggleBitacora()" class="text-slate-400 hover:text-slate-700">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Tipo de Evento</label>
+                        <select class="w-full border border-slate-300 p-2.5 rounded-lg focus:ring-brand-moses focus:border-brand-moses bg-slate-50">
+                            <option>Apertura de Turno</option>
+                            <option>Cierre de Turno</option>
+                            <option>Incidencia con Cliente</option>
+                            <option>Faltante de Inventario / Mermas</option>
+                            <option>Reporte de Mantenimiento</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Notas del Gerente</label>
+                        <textarea id="logInput" class="w-full border border-slate-300 p-3 rounded-lg focus:ring-brand-moses focus:border-brand-moses bg-slate-50 h-32 resize-none" placeholder="Escribe los detalles de la incidencia u operación..."></textarea>
+                    </div>
+                    <button onclick="guardarBitacora()" class="w-full bg-brand-moses hover:bg-amber-800 text-white font-bold py-3 rounded-xl transition shadow-lg mt-2">
+                        Guardar Entrada en Nube
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Funciones del Modal y Bitácora
+        const modal = document.getElementById('bitacoraModal');
+        const panel = document.getElementById('bitacoraPanel');
+
+        function toggleBitacora() {
+            if (modal.classList.contains('opacity-0')) {
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                panel.classList.remove('scale-95');
+                panel.classList.add('scale-100');
+            } else {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                panel.classList.remove('scale-100');
+                panel.classList.add('scale-95');
+            }
+        }
+
+        function guardarBitacora() {
+            const input = document.getElementById('logInput').value;
+            if(!input) {
+                alert("Por favor, escribe un detalle antes de guardar.");
+                return;
+            }
+            
+            // Simular guardado
+            const btn = document.querySelector('#bitacoraPanel button.bg-brand-moses');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = 'Guardando...';
+            btn.style.opacity = '0.7';
+
+            setTimeout(() => {
+                // Prepend to logs
+                const logContainer = document.getElementById('logContainer');
+                const newLog = document.createElement('div');
+                newLog.className = 'bg-slate-50 p-3 rounded border border-slate-100 animate-pulse';
+                
+                const date = new Date();
+                const timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                newLog.innerHTML = `
+                    <div class="text-xs text-slate-400 mb-1">Hoy ${timeString} - Nuevo Registro</div>
+                    <p class="text-sm text-slate-700">${input}</p>
+                `;
+                
+                logContainer.insertBefore(newLog, logContainer.firstChild);
+                
+                alert("El registro se subió exitosamente al sistema. \nLos administradores Máster han sido notificados.");
+                
+                document.getElementById('logInput').value = '';
+                btn.innerHTML = originalText;
+                btn.style.opacity = '1';
+                toggleBitacora();
+            }, 800);
+        }
+
+        function exportToExcel() {
+            const csvData = "Hora,Tickets,Aforo Promedio\n7AM,5,20%\n8AM,12,45%\n9AM,28,85%\n10AM,32,100%";
+            const blob = new Blob([csvData], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.setAttribute('href', url);
+            a.setAttribute('download', 'Reporte_Local_Sucursal.csv');
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            alert("Reporte de sucursal local descargado con éxito as .csv");
+        }
+
+        const ctxTraffic = document.getElementById('trafficChart').getContext('2d');
+        new Chart(ctxTraffic, {
+            type: 'line',
+            data: {
+                labels: ['7AM', '8AM', '9AM', '10AM', '11AM', '12PM', '1PM'],
+                datasets: [
+                    { label: 'Ingreso Personas', borderColor: '#A16207', backgroundColor: 'rgba(161, 98, 7, 0.1)', data: [15, 35, 65, 85, 70, 40, 25], fill: true, tension: 0.4 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    </script>
+</body>
+</html>

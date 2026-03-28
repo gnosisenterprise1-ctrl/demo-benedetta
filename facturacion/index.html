@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Facturación - Corporativo Benedetta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        corp: {
+                            900: '#111827',
+                            800: '#1F2937',
+                            500: '#3B82F6',
+                            highlight: '#60A5FA'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="bg-corp-900 w-full py-4 shadow-md">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="../index.html" class="text-sm font-bold tracking-widest uppercase text-white hover:text-corp-highlight transition">
+                &larr; Volver al Inicio
+            </a>
+            <div class="text-white font-bold tracking-widest uppercase text-sm">
+                Grupo Benedetta
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <main class="flex-grow flex items-center justify-center p-6 py-12">
+        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl w-full max-w-2xl border border-gray-100">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-corp-900 mb-2">Portal de Facturación Electrónica</h1>
+                <p class="text-gray-500 text-sm">Ingrese los datos de su ticket de consumo para generar su factura CFDI v4.0</p>
+            </div>
+
+            <form class="space-y-6" onsubmit="event.preventDefault(); alert('Este es un demo. En producción, la factura sería enviada a su correo.');">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Establecimiento de consumo</label>
+                        <select required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none transition">
+                            <option value="" disabled selected>Seleccione una opción</option>
+                            <option value="moses">Moses café</option>
+                            <option value="mariscos">Mariscos de Mazatlán</option>
+                            <option value="toro">Toro Negro Steakhouse</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Folio del Ticket (Ej. A-1020)</label>
+                        <input type="text" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none uppercase" placeholder="Ej. A-1020">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Monto Total Pagado ($)</label>
+                        <input type="number" step="0.01" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none" placeholder="0.00">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">RFC Receptor</label>
+                        <input type="text" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none uppercase" placeholder="XAXX010101000">
+                    </div>
+                </div>
+                
+                <div class="pt-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Razón Social</label>
+                    <input type="text" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none uppercase" placeholder="PÚBLICO EN GENERAL">
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Uso de CFDI</label>
+                        <select required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none transition">
+                            <option value="G03">G03 - Gastos en general</option>
+                            <option value="I08">I08 - Otra maquinaria y equipo</option>
+                            <option value="S01">S01 - Sin efectos fiscales</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Régimen Fiscal</label>
+                        <select required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none transition">
+                            <option value="601">601 - General de Ley Personas Morales</option>
+                            <option value="612">612 - Personas Físicas con Actividades</option>
+                            <option value="626">626 - RESICO</option>
+                            <option value="616">616 - Sin obligaciones fiscales</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="pt-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Código Postal Fiscal</label>
+                    <input type="text" required pattern="[0-9]{5}" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none" placeholder="Ej. 97000">
+                </div>
+
+                <div class="pt-2">
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Correo Electrónico (Para recibir PDF/XML)</label>
+                    <input type="email" required class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-lg focus:ring-2 focus:ring-corp-500 focus:outline-none" placeholder="usuario@correo.com">
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" class="w-full bg-corp-900 text-white font-bold py-4 rounded-lg shadow-lg hover:bg-corp-800 transition transform hover:-translate-y-0.5">
+                        Generar Factura
+                    </button>
+                </div>
+                
+                <p class="text-xs text-center text-gray-400 mt-4">Nota: Dispone del mes en curso para solicitar su factura. El proceso de envío puede demorar hasta 24 hrs.</p>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 py-6 text-center text-sm text-gray-500">
+        Corporativo Benedetta &copy; 2026. Cumpliendo con los requerimientos técnicos del SAT.
+    </footer>
+</body>
+</html>
